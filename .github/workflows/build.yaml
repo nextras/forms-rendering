@@ -27,6 +27,9 @@ jobs:
 
       - name: Install dependencies
         run: composer install --prefer-dist
+        env:
+          # nette/http < 3.4.3 has a security advisory, and 3.4.3 needs PHP 8.3+; without this PHP 8.1 and 8.2 cannot resolve.
+          COMPOSER_NO_SECURITY_BLOCKING: 1
 
       - name: Run PHPStan
         run: composer phpstan
